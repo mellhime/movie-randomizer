@@ -1,33 +1,11 @@
-import { FC } from "react";
-
-import { UserInfo } from "@firebase/auth";
-
-import { AuthButton, TActiveView, ViewToggleButton } from "@modules";
+import { FC, ReactNode } from "react";
 
 interface IProps {
-  currentUser: UserInfo | null;
-  activeView: TActiveView;
-  onClick: () => void;
-  onChangeActionView: () => void;
+  content?: ReactNode;
 }
 
-const RightHeaderPart: FC<IProps> = ({
-  currentUser,
-  activeView,
-  onClick,
-  onChangeActionView,
-}) => {
-  return (
-    <div className="flex gap-2">
-      {currentUser && (
-        <ViewToggleButton
-          activeView={activeView}
-          onToggle={onChangeActionView}
-        />
-      )}
-      <AuthButton currentUser={currentUser} onSignIn={onClick} />
-    </div>
-  );
+const RightHeaderPart: FC<IProps> = ({ content }) => {
+  return <div className="flex gap-2">{content}</div>;
 };
 
 export { RightHeaderPart };

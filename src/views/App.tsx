@@ -14,12 +14,14 @@ import {
   RightHeaderPart,
 } from "@layouts";
 import {
+  AuthButton,
   Logo,
   MovieInfo,
   SearchBlock,
   SignForm,
   TActiveView,
   useGetGenres,
+  ViewToggleButton,
   WatchList,
 } from "@modules";
 import { auth, setToastRef, texts } from "@lib";
@@ -73,10 +75,20 @@ const App: FC = () => {
         leftPart={<Logo />}
         rightPart={
           <RightHeaderPart
-            currentUser={currentUser}
-            activeView={activeView}
-            onClick={() => setIsSignInFormOpen(true)}
-            onChangeActionView={changeView}
+            content={
+              <>
+                {currentUser && (
+                  <ViewToggleButton
+                    activeView={activeView}
+                    onToggle={changeView}
+                  />
+                )}
+                <AuthButton
+                  currentUser={currentUser}
+                  onSignIn={() => setIsSignInFormOpen(true)}
+                />
+              </>
+            }
           />
         }
       />

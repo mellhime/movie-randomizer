@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
 
-import { UserInfo } from "@firebase/auth";
-
-import { IMovie } from "@entities";
+import { IMovie, IUser } from "@entities";
 import { watchlistService } from "@services";
 
-const useWatchlist = (movie: IMovie, currentUser: UserInfo | null) => {
+const useWatchlist = (movie: IMovie, currentUser: IUser | null) => {
   const [isInWatchlist, setIsInWatchlist] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 

@@ -2,6 +2,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  type DocumentData,
   getDoc,
   getDocs,
   serverTimestamp,
@@ -11,11 +12,18 @@ import {
 import { db, toast } from "@lib";
 import { IMovie, IWatchListMovie } from "@entities";
 
+const toWatchListMovie = (data: DocumentData): IWatchListMovie => ({
+  movieId: data.movieId,
+  title: data.title,
+  posterPath: data.posterPath,
+  addedAt: data.addedAt.toDate(),
+});
+
 const loadWatchlist = async (userId: string) => {
   const watchlistRef = collection(db, "users", userId, "watchlist");
   try {
     const snapshot = await getDocs(watchlistRef);
-    return snapshot.docs.map((doc) => doc.data() as IWatchListMovie);
+    return snapshot.docs.map((doc) => toWatchListMovie(doc.data()));
   } catch (e) {
     toast.error(`Error while fetching movies: ${e}`);
 

@@ -1,12 +1,12 @@
 import { FC } from "react";
 
-import { UserInfo } from "@firebase/auth";
 import { Button } from "primereact/button";
 
 import { signout, texts } from "@lib";
+import { IUser } from "@entities";
 
 interface IProps {
-  currentUser: UserInfo | null;
+  currentUser: IUser | null;
   onSignIn: () => void;
 }
 

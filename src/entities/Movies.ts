@@ -1,5 +1,3 @@
-import { Timestamp as FirestoreTimestamp } from "firebase/firestore";
-
 interface IMovie {
   title: string;
   id: TMovieId;
@@ -16,7 +14,7 @@ interface IWatchListMovie {
   movieId: number;
   title: string;
   posterPath: string;
-  addedAt: FirestoreTimestamp;
+  addedAt: Date;
 }
 
 export { IMovie, IWatchListMovie };

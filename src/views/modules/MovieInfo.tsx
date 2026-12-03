@@ -1,19 +1,18 @@
 import { FC } from "react";
 
-import { UserInfo } from "@firebase/auth";
 import { Button } from "primereact/button";
 import { Card } from "primereact/card";
 import { Knob } from "primereact/knob";
 
 import { IMAGE_URL, texts } from "@lib";
-import { IGenre, IMovie } from "@entities";
+import { IGenre, IMovie, IUser } from "@entities";
 
 import { useWatchlist } from "./hooks";
 
 interface IProps {
   movieInfo: IMovie;
   genresList: IGenre[];
-  currentUser: UserInfo | null;
+  currentUser: IUser | null;
 }
 
 const MovieInfo: FC<IProps> = ({ movieInfo, genresList, currentUser }) => {

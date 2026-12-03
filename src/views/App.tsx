@@ -1,7 +1,5 @@
 import { FC, useEffect, useRef, useState } from "react";
 
-import { UserInfo } from "@firebase/auth";
-import { onAuthStateChanged } from "firebase/auth";
 import { Dialog } from "primereact/dialog";
 import { Divider } from "primereact/divider";
 import { Toast } from "primereact/toast";
@@ -24,13 +22,13 @@ import {
   ViewToggleButton,
   WatchList,
 } from "@modules";
-import { auth, setToastRef, texts } from "@lib";
-import { IGenre, IMovie } from "@entities";
+import { setToastRef, subscribeToAuthChanges, texts } from "@lib";
+import { IGenre, IMovie, IUser } from "@entities";
 
 const App: FC = () => {
   const [movieInfo, setMovieInfo] = useState<IMovie | null>(null);
   const [genresList, setGenresList] = useState<IGenre[]>([]);
-  const [currentUser, setCurrentUser] = useState<UserInfo | null>(null);
+  const [currentUser, setCurrentUser] = useState<IUser | null>(null);
   const [isSignInFormOpen, setIsSignInFormOpen] = useState<boolean>(false);
   const [activeView, setActiveView] = useState<TActiveView>("randomizer");
 
@@ -43,13 +41,7 @@ const App: FC = () => {
   }, []);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setCurrentUser(user);
-    });
-
-    return () => {
-      unsubscribe();
-    };
+    return subscribeToAuthChanges(setCurrentUser);
   }, []);
 
   useEffect(() => {

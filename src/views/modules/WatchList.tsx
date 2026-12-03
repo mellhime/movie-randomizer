@@ -1,14 +1,13 @@
 import { FC, useEffect, useState } from "react";
 
-import { UserInfo } from "@firebase/auth";
 import { Button } from "primereact/button";
 
 import { IMAGE_URL, texts } from "@lib";
-import { IWatchListMovie } from "@entities";
-import { formatTimestamp, watchlistService } from "@services";
+import { IUser, IWatchListMovie } from "@entities";
+import { watchlistService } from "@services";
 
 interface IProps {
-  currentUser: UserInfo | null;
+  currentUser: IUser | null;
 }
 
 const WatchList: FC<IProps> = ({ currentUser }) => {
@@ -54,7 +53,7 @@ const WatchList: FC<IProps> = ({ currentUser }) => {
               <h3 className="watchlist-title m-0">{movie.title}</h3>
             </div>
             <span className="text-sm">
-              {texts.app.added}: {formatTimestamp(movie.addedAt)}
+              {texts.app.added}: {movie.addedAt.toLocaleDateString()}
             </span>
 
             <div>

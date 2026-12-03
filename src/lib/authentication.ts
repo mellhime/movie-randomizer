@@ -1,5 +1,6 @@
 import {
   createUserWithEmailAndPassword,
+  onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth";
@@ -7,6 +8,7 @@ import firebase from "firebase/compat/app";
 
 import { toast } from "@lib";
 import { auth } from "@lib";
+import { IUser } from "@entities";
 import AuthError = firebase.auth.AuthError;
 
 const handleAuthError = (error: AuthError) => {
@@ -36,4 +38,10 @@ const signout = () => {
   });
 };
 
-export { signin, signout, signup };
+const subscribeToAuthChanges = (callback: (user: IUser | null) => void) => {
+  return onAuthStateChanged(auth, (user) => {
+    callback(user && { uid: user.uid });
+  });
+};
+
+export { signin, signout, signup, subscribeToAuthChanges };

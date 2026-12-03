@@ -102,7 +102,7 @@ const App: FC = () => {
       <Dialog
         header={texts.app.signIn}
         visible={isSignInFormOpen}
-        className="w-3"
+        className="w-11 md:w-6 lg:w-3"
         onHide={() => setIsSignInFormOpen(false)}
       >
         <SignForm onClose={() => setIsSignInFormOpen(false)} />

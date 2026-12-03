@@ -10,7 +10,6 @@ body {
 
 main {
   min-height: 100vh;
-  overflow-x: hidden;
   color: $text-color;
   background-image: url("/assets/images/background.png");
 }
@@ -23,4 +22,8 @@ main {
 
 .watchlist-title {
   overflow-wrap: anywhere;
+}
+
+.search-card {
+  max-width: 50rem;
 }

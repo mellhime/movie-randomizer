@@ -52,7 +52,7 @@ const SearchBlock: FC<IProps> = ({
   return (
     <>
       <h2>Search options</h2>
-      <Card className="w-6">
+      <Card className="search-card w-full">
         <form className="flex align-items-center flex-column">
           <MovieOptions
             options={movieOptions}

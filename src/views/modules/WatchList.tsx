@@ -51,7 +51,7 @@ const WatchList: FC<IProps> = ({ currentUser }) => {
 
           <div className="flex flex-column justify-content-between gap-3 min-w-0">
             <div>
-              <h3 className="m-0">{movie.title}</h3>
+              <h3 className="watchlist-title m-0">{movie.title}</h3>
             </div>
             <span className="text-sm">
               {texts.app.added}: {formatTimestamp(movie.addedAt)}

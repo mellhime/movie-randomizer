@@ -44,8 +44,12 @@ const MovieInfo: FC<IProps> = ({ movieInfo, genresList, currentUser }) => {
         }}
         className="movie-info w-full bg-cover bg-no-repeat"
       >
-        <div className="flex gap-4 p-5 text-black">
-          <img src={imageUrl} alt="poster" />
+        <div className="flex flex-column lg:flex-row gap-4 p-5 text-black">
+          <img
+            src={imageUrl}
+            alt="poster"
+            className="max-w-full align-self-center lg:align-self-start"
+          />
           <div>
             <h3 className="mb-2">{movieTitle}</h3>
             <p className="mb-3">{genresTitles(movieInfo.genreIds)}</p>

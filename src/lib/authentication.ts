@@ -9,6 +9,7 @@ import firebase from "firebase/compat/app";
 import { toast } from "@lib";
 import { auth } from "@lib";
 import { IUser } from "@entities";
+import { convertFirebaseUserToUser } from "@adapters";
 import AuthError = firebase.auth.AuthError;
 
 const handleAuthError = (error: AuthError) => {
@@ -40,7 +41,7 @@ const signout = () => {
 
 const subscribeToAuthChanges = (callback: (user: IUser | null) => void) => {
   return onAuthStateChanged(auth, (user) => {
-    callback(user && { uid: user.uid });
+    callback(user && convertFirebaseUserToUser(user));
   });
 };
 

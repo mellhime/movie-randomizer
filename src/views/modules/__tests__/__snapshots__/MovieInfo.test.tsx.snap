@@ -6,6 +6,7 @@ exports[`MovieInfo component should match snapshot 1`] = `
     class="movie-info w-full bg-cover bg-no-repeat p-card p-component"
     data-pc-name="card"
     data-pc-section="root"
+    style="background-image: linear-gradient(to right, rgba(255,255,255, 0.7) 0 50%), url("https://image.tmdb.org/t/p/w500/background.jpg");"
   >
     <div
       class="p-card-body"
@@ -16,10 +17,11 @@ exports[`MovieInfo component should match snapshot 1`] = `
         data-pc-section="content"
       >
         <div
-          class="flex gap-4 p-5 text-black"
+          class="flex flex-column lg:flex-row gap-4 p-5 text-black"
         >
           <img
             alt="poster"
+            class="max-w-full align-self-center lg:align-self-start"
             src="https://image.tmdb.org/t/p/w500/poster.jpg"
           />
           <div>

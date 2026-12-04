@@ -1,7 +1,5 @@
 import { FC, useEffect, useRef, useState } from "react";
 
-import { UserInfo } from "@firebase/auth";
-import { onAuthStateChanged } from "firebase/auth";
 import { Dialog } from "primereact/dialog";
 import { Divider } from "primereact/divider";
 import { Toast } from "primereact/toast";
@@ -13,15 +11,26 @@ import {
   MiddlePanel,
   RightHeaderPart,
 } from "@layouts";
-import { Logo, MovieInfo, SearchBlock, SignForm, useGetGenres } from "@modules";
-import { auth, setToastRef, texts } from "@lib";
-import { IGenre, IMovie } from "@entities";
+import {
+  AuthButton,
+  Logo,
+  MovieInfo,
+  SearchBlock,
+  SignForm,
+  TActiveView,
+  useGetGenres,
+  ViewToggleButton,
+  WatchList,
+} from "@modules";
+import { setToastRef, subscribeToAuthChanges, texts } from "@lib";
+import { IGenre, IMovie, IUser } from "@entities";
 
 const App: FC = () => {
   const [movieInfo, setMovieInfo] = useState<IMovie | null>(null);
   const [genresList, setGenresList] = useState<IGenre[]>([]);
-  const [currentUser, setCurrentUser] = useState<UserInfo | null>(null);
+  const [currentUser, setCurrentUser] = useState<IUser | null>(null);
   const [isSignInFormOpen, setIsSignInFormOpen] = useState<boolean>(false);
+  const [activeView, setActiveView] = useState<TActiveView>("randomizer");
 
   const { handleGetGenresList } = useGetGenres();
 
@@ -32,13 +41,7 @@ const App: FC = () => {
   }, []);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setCurrentUser(user);
-    });
-
-    return () => {
-      unsubscribe();
-    };
+    return subscribeToAuthChanges(setCurrentUser);
   }, []);
 
   useEffect(() => {
@@ -47,14 +50,37 @@ const App: FC = () => {
     });
   }, []);
 
+  const isWatchlistView = activeView === "watchlist";
+  const mainContent =
+    isWatchlistView && currentUser ? (
+      <WatchList currentUser={currentUser} />
+    ) : (
+      <SearchBlock onMovieChange={setMovieInfo} genresList={genresList} />
+    );
+
+  const changeView = () =>
+    setActiveView(isWatchlistView ? "randomizer" : "watchlist");
+
   return (
     <main>
       <Header
         leftPart={<Logo />}
         rightPart={
           <RightHeaderPart
-            currentUser={currentUser}
-            onClick={() => setIsSignInFormOpen(true)}
+            content={
+              <>
+                {currentUser && (
+                  <ViewToggleButton
+                    activeView={activeView}
+                    onToggle={changeView}
+                  />
+                )}
+                <AuthButton
+                  currentUser={currentUser}
+                  onSignIn={() => setIsSignInFormOpen(true)}
+                />
+              </>
+            }
           />
         }
       />
@@ -63,22 +89,25 @@ const App: FC = () => {
         description={texts.app.description}
       />
       <Divider />
-      <MiddlePanel
-        content={
-          <SearchBlock onMovieChange={setMovieInfo} genresList={genresList} />
-        }
-      />
+      <MiddlePanel content={mainContent} />
       <Divider />
       <LowerPanel
-        content={<MovieInfo movieInfo={movieInfo} genresList={genresList} />}
+        content={
+          !isWatchlistView &&
+          movieInfo && (
+            <MovieInfo
+              movieInfo={movieInfo}
+              genresList={genresList}
+              currentUser={currentUser}
+            />
+          )
+        }
       />
       <Dialog
         header={texts.app.signIn}
         visible={isSignInFormOpen}
-        className="w-3"
-        onHide={() => {
-          setIsSignInFormOpen(false);
-        }}
+        className="w-11 md:w-6 lg:w-3"
+        onHide={() => setIsSignInFormOpen(false)}
       >
         <SignForm onClose={() => setIsSignInFormOpen(false)} />
       </Dialog>

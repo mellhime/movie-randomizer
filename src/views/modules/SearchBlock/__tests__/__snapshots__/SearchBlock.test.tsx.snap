@@ -6,7 +6,7 @@ exports[`SearchBlock component should match snapshot 1`] = `
     Search options
   </h2>
   <div
-    class="w-6 p-card p-component"
+    class="search-card w-full p-card p-component"
     data-pc-name="card"
     data-pc-section="root"
   >

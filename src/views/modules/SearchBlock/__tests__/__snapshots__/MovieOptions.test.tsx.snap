@@ -6,10 +6,10 @@ exports[`MovieOptions component should match snapshot 1`] = `
     class="flex flex-column w-full gap-5"
   >
     <div
-      class="flex justify-content-around"
+      class="flex flex-column md:flex-row gap-5 justify-content-around"
     >
       <label
-        class="flex flex-column gap-2 w-4"
+        class="flex flex-column gap-2 w-full md:flex-1"
       >
         Genres
         <div
@@ -68,7 +68,7 @@ exports[`MovieOptions component should match snapshot 1`] = `
         </div>
       </label>
       <label
-        class="flex flex-column gap-2 w-4"
+        class="flex flex-column gap-2 w-full md:flex-1"
       >
         Release year
         <span
@@ -95,14 +95,14 @@ exports[`MovieOptions component should match snapshot 1`] = `
       </label>
     </div>
     <div
-      class="flex justify-content-around"
+      class="flex flex-column md:flex-row gap-5 justify-content-around"
     >
       <label
-        class="flex flex-column gap-2 w-4"
+        class="flex flex-column gap-2 w-full md:flex-1"
       >
         Score
         <div
-          class="p-rating"
+          class="flex-wrap p-rating"
           data-pc-name="rating"
           data-pc-section="root"
           name="score"
@@ -340,7 +340,7 @@ exports[`MovieOptions component should match snapshot 1`] = `
         </div>
       </label>
       <label
-        class="flex flex-column gap-2 w-4"
+        class="flex flex-column gap-2 w-full md:flex-1"
       >
         Runtime (min)
         <div

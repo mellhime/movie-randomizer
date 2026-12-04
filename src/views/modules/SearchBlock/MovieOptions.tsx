@@ -25,8 +25,8 @@ const MovieOptions: FC<IProps> = ({
   return (
     <>
       <div className="flex flex-column w-full gap-5">
-        <div className="flex justify-content-around">
-          <label className="flex flex-column gap-2 w-4">
+        <div className="flex flex-column md:flex-row gap-5 justify-content-around">
+          <label className="flex flex-column gap-2 w-full md:flex-1">
             Genres
             <MultiSelect
               name="genres"
@@ -39,7 +39,7 @@ const MovieOptions: FC<IProps> = ({
               showClear
             />
           </label>
-          <label className="flex flex-column gap-2 w-4">
+          <label className="flex flex-column gap-2 w-full md:flex-1">
             Release year
             <Calendar
               name="releaseYears"
@@ -53,17 +53,18 @@ const MovieOptions: FC<IProps> = ({
             />
           </label>
         </div>
-        <div className="flex justify-content-around">
-          <label className="flex flex-column gap-2 w-4">
+        <div className="flex flex-column md:flex-row gap-5 justify-content-around">
+          <label className="flex flex-column gap-2 w-full md:flex-1">
             Score
             <Rating
               name="score"
               value={options.score}
               onChange={handleChange}
               stars={10}
+              className="flex-wrap"
             />
           </label>
-          <label className="flex flex-column gap-2 w-4">
+          <label className="flex flex-column gap-2 w-full md:flex-1">
             Runtime (min)
             <Slider
               value={options.runtime}

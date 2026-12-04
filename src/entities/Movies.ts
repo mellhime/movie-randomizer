@@ -10,4 +10,11 @@ interface IMovie {
   voteAverage: number;
 }
 
-export { IMovie };
+interface IWatchListMovie {
+  movieId: number;
+  title: string;
+  posterPath: string;
+  addedAt: Date;
+}
+
+export { IMovie, IWatchListMovie };

@@ -25,6 +25,7 @@ exports[`MovieOptions component should match snapshot 1`] = `
             data-pc-section="hiddeninputwrapper"
           >
             <input
+              aria-controls="pr_id_2-multi-selectbox"
               aria-expanded="false"
               data-pc-section="input"
               name="genres"
@@ -78,7 +79,7 @@ exports[`MovieOptions component should match snapshot 1`] = `
         >
           <input
             aria-autocomplete="none"
-            aria-controls="pr_id_19_panel"
+            aria-controls="pr_id_20_panel"
             aria-expanded="false"
             aria-haspopup="dialog"
             autocomplete="off"
